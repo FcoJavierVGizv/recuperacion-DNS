@@ -58,3 +58,14 @@ ns2 obtiene las dos zonas de ns1 mediante transferencia de zona. En los
 registros del sistema se ve que la transferencia termina correctamente:
 
 ![Transferencia de zona en los registros](img/07-log-transferencia.png)
+
+## 7. Pruebas de transferencia de zona (AXFR)
+
+Desde el secundario (ns2) la transferencia funciona, porque su IP está
+permitida en `allow-transfer`:
+
+![AXFR desde ns2](img/08-axfr-ns2.png)
+
+Desde otro equipo de la misma red (cliente, 192.168.57.20) se rechaza:
+
+![AXFR rechazado desde el cliente](img/09-axfr-cliente.png)
