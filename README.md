@@ -19,3 +19,27 @@ automatizado con Vagrant. Dominio utilizado: **javier.test**
 - Vagrant
 
 ![Versión de Vagrant](img/01-vagrant-version.png)
+
+## 3. Máquinas virtuales
+
+El `Vagrantfile` crea tres máquinas Debian: **ns1** (primario), **ns2**
+(secundario) y **cliente** (192.168.57.20, para las pruebas). En ns1 y ns2
+se instala BIND automáticamente.
+
+    vagrant up
+    vagrant status
+
+![Estado de las máquinas](img/02-vagrant-status.png)
+
+![Servicio named activo en ns1](img/03-named-activo.png)
+
+## 4. Reenvío y caché
+
+En `config/named.conf.options` ambos servidores reenvían las consultas
+externas a 1.1.1.1 y solo permiten recursividad a la red 192.168.57.0/24.
+
+La segunda consulta tarda menos porque la respuesta está en la caché:
+
+![Caché en ns1](img/04-cache.png)
+
+![Reenvío desde ns2](img/05-reenvio-ns2.png)

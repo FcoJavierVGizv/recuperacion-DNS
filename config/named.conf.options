@@ -1,0 +1,24 @@
+// Redes que pueden hacer consultas recursivas
+acl "confiables" {
+    127.0.0.0/8;
+    192.168.57.0/24;
+};
+
+options {
+    directory "/var/cache/bind";
+
+    // Reenvío de los dominios externos a 1.1.1.1
+    forwarders { 1.1.1.1; };
+    forward only;
+
+    // Recursividad (y caché) solo para nuestra red
+    recursion yes;
+    allow-recursion { confiables; };
+
+    // Transferencias prohibidas por defecto (se permitirán en la zona)
+    allow-transfer { none; };
+
+    dnssec-validation auto;
+    listen-on { any; };
+    listen-on-v6 { none; };
+};
