@@ -33,6 +33,24 @@ se instala BIND automáticamente.
 
 ![Servicio named activo en ns1](img/03-named-activo.png)
 
+### Instalación y configuración
+
+El aprovisionamiento del `Vagrantfile` instala BIND en ns1 y ns2:
+
+    apt-get update
+    apt-get install -y bind9 bind9utils dnsutils
+
+Después copia los archivos de `config` a `/etc/bind/`, comprueba la sintaxis
+con `named-checkconf` y reinicia el servicio `named`.
+
+| Archivo              | Servidor  | Para qué sirve                      |
+|----------------------|-----------|-------------------------------------|
+| named.conf.options   | ns1 y ns2 | Reenvío, caché y recursividad       |
+| named.conf.local.ns1 | ns1       | Zonas como primario y permiso a ns2 |
+| named.conf.local.ns2 | ns2       | Zonas como secundario               |
+| db.javier.test       | ns1       | Registros de la zona directa        |
+| db.192.168.57        | ns1       | Registros de la zona inversa        |
+
 ## 4. Reenvío y caché
 
 En `config/named.conf.options` ambos servidores reenvían las consultas
