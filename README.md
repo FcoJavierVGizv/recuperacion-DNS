@@ -86,3 +86,10 @@ Zona inversa (registros PTR):
     dig @192.168.57.10 -x 192.168.57.100
 
 ![Pruebas de la zona inversa](img/11-pruebas-inversa.png)
+
+## 9. Puesta en marcha
+
+Basta con descomprimir el archivo y ejecutar `vagrant up`. Las tres máquinas
+se crean y BIND queda configurado automáticamente.
+
+![Comprobación tras arrancar desde cero](img/12-desde-cero.png)
