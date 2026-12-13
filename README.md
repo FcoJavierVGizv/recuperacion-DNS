@@ -69,3 +69,20 @@ permitida en `allow-transfer`:
 Desde otro equipo de la misma red (cliente, 192.168.57.20) se rechaza:
 
 ![AXFR rechazado desde el cliente](img/09-axfr-cliente.png)
+
+## 8. Pruebas de los registros
+
+Zona directa (registros A, CNAME, NS y MX):
+
+    dig @192.168.57.10 server1.javier.test
+    dig @192.168.57.10 www.javier.test
+    dig @192.168.57.10 javier.test NS
+    dig @192.168.57.10 javier.test MX
+
+![Pruebas de la zona directa](img/10-pruebas-directa.png)
+
+Zona inversa (registros PTR):
+
+    dig @192.168.57.10 -x 192.168.57.100
+
+![Pruebas de la zona inversa](img/11-pruebas-inversa.png)
