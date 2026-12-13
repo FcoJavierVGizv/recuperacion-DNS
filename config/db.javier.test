@@ -1,0 +1,24 @@
+; Zona directa de javier.test
+$TTL 86400
+@       IN  SOA ns1.javier.test. admin.javier.test. (
+            2026121301  ; serial (subirlo en cada cambio)
+            3600        ; refresco
+            900         ; reintento
+            604800      ; expiración
+            86400 )     ; TTL negativo
+
+; Servidores DNS
+@       IN  NS  ns1.javier.test.
+@       IN  NS  ns2.javier.test.
+; Servidor de correo, prioridad 10
+@       IN  MX  10 mail.javier.test.
+
+; Registros A
+ns1     IN  A   192.168.57.10
+ns2     IN  A   192.168.57.11
+server1 IN  A   192.168.57.100
+server2 IN  A   192.168.57.101
+mail    IN  A   192.168.57.102
+
+; Alias
+www     IN  CNAME server1.javier.test.

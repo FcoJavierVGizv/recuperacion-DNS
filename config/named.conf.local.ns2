@@ -1,0 +1,12 @@
+// ns2 es el secundario: copia las zonas desde ns1 (192.168.57.10)
+zone "javier.test" {
+    type slave;
+    file "db.javier.test";
+    masters { 192.168.57.10; };
+};
+
+zone "57.168.192.in-addr.arpa" {
+    type slave;
+    file "db.192.168.57";
+    masters { 192.168.57.10; };
+};

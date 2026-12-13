@@ -1,0 +1,14 @@
+; Zona inversa de 192.168.57.0/24
+$TTL 86400
+@       IN  SOA ns1.javier.test. admin.javier.test. (
+            2026121301 3600 900 604800 86400 )
+
+@       IN  NS  ns1.javier.test.
+@       IN  NS  ns2.javier.test.
+
+; Registros PTR (último número de la IP)
+10      IN  PTR ns1.javier.test.
+11      IN  PTR ns2.javier.test.
+100     IN  PTR server1.javier.test.
+101     IN  PTR server2.javier.test.
+102     IN  PTR mail.javier.test.

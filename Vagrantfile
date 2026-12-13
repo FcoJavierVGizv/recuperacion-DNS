@@ -18,6 +18,14 @@ Vagrant.configure("2") do |config|
       cp /tmp/named.conf.options /etc/bind/
       named-checkconf && systemctl restart named
     SHELL
+        # Zonas directa e inversa del servidor primario
+    ns1.vm.provision "file", source: "config/named.conf.local.ns1", destination: "/tmp/named.conf.local"
+    ns1.vm.provision "file", source: "config/db.javier.test", destination: "/tmp/db.javier.test"
+    ns1.vm.provision "file", source: "config/db.192.168.57", destination: "/tmp/db.192.168.57"
+    ns1.vm.provision "shell", inline: <<-SHELL
+      cp /tmp/named.conf.local /tmp/db.javier.test /tmp/db.192.168.57 /etc/bind/
+      named-checkconf && systemctl restart named
+    SHELL
   end
 
       # Servidor DNS secundario
@@ -33,6 +41,12 @@ Vagrant.configure("2") do |config|
     ns2.vm.provision "file", source: "config/named.conf.options", destination: "/tmp/named.conf.options"
     ns2.vm.provision "shell", inline: <<-SHELL
       cp /tmp/named.conf.options /etc/bind/
+      named-checkconf && systemctl restart named
+    SHELL
+        # Declaración de las zonas como secundario
+    ns2.vm.provision "file", source: "config/named.conf.local.ns2", destination: "/tmp/named.conf.local"
+    ns2.vm.provision "shell", inline: <<-SHELL
+      cp /tmp/named.conf.local /etc/bind/
       named-checkconf && systemctl restart named
     SHELL
   end

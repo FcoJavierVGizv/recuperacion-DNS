@@ -43,3 +43,18 @@ La segunda consulta tarda menos porque la respuesta está en la caché:
 ![Caché en ns1](img/04-cache.png)
 
 ![Reenvío desde ns2](img/05-reenvio-ns2.png)
+
+## 5. Zonas en el servidor primario
+
+En ns1 se definen la zona directa `javier.test` (registros NS, A, CNAME y MX)
+y la inversa `57.168.192.in-addr.arpa` (registros PTR). La transferencia
+de zona solo se permite a ns2 (192.168.57.11).
+
+![Comprobación de las zonas](img/06-zonas-ok.png)
+
+## 6. Servidor secundario
+
+ns2 obtiene las dos zonas de ns1 mediante transferencia de zona. En los
+registros del sistema se ve que la transferencia termina correctamente:
+
+![Transferencia de zona en los registros](img/07-log-transferencia.png)
